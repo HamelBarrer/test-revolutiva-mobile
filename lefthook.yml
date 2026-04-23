@@ -1,0 +1,18 @@
+pre-commit:
+  commands:
+    format-fix:
+      glob: '*.{ts,tsx,js}'
+      run: npx prettier --write {staged_files} && npx eslint --fix --quiet {staged_files} && git add {staged_files}
+
+pre-push:
+  commands:
+    lint:
+      run: npm run lint
+
+post-commit:
+  commands:
+    format-fix:
+      run: >
+        npx prettier --write src/ app/ &&
+        npx eslint src/ app/ --fix --quiet;
+        git diff --quiet || (git add -A && git commit --amend --no-edit --no-verify)
